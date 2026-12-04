@@ -87,6 +87,8 @@ def build(c):
 if __name__ == '__main__':
     chs = [int(x) for x in sys.argv[1:]] or sorted(CH)
     for c in chs:
+        if CH[c].get('final'):   # 第6章は、第1部の完結総集編（108.5）を別のスクリプトで作る
+            import summarize_part1; summarize_part1.write(); continue
         e1, out, a, rank, ch = build(c)
         p = os.path.join(gen.REPO, 'episodes', 'summary', 'ep%03d_5_summary.md' % e1)
         open(p, 'w', encoding='utf-8').write(out); print(p, a, rank, ch)
