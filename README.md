@@ -5,7 +5,9 @@
 - **第1部（001〜108）：** 9つのシステムの欠陥を、ゲーム理論108本で検証する。6章×18理論。各章の末尾に `.5` 総集編。
 - **第2部（109〜120：基幹12本）：** 第1部の欠陥（F01〜F12）を、メカニズムデザインで塞ぐ次世代ルール（D）の設計。
 - **第2部 拡張（121〜・上限なし）：** 柱P「被害者を生まない」と柱R「生まれても泣き寝入り・損をさせない」。1つの穴が見つかるたびに1本増える。
-- **派生：歴史解説シミュレーション：** 過去の出来事を9システム＋Dで判定し、被害者が生まれた穴と「Dがあったら」の再演を示す。
+- **派生：歴史解説シミュレーション：** 出題編 H01〜H10（出来事を9システム＋Dで判定し、穴と被害者を確定）と、解答編 HR01〜HR10（Dの改変の旅。一手ずつ書き換え、改変前後を5軸で採点）。
+
+引き継ぎ（何がどこにあるか、再生成の手順、残り）：[`HANDOFF.md`](HANDOFF.md)
 
 ## 9システム ＋ D のタイプ早見表
 
@@ -34,11 +36,12 @@
 | `design/appendix_auto.md` | 拡張プロトコルと歴史候補の一覧（自動生成） |
 | `episodes/part1/` | 第1部 ep001〜ep108（108本） |
 | `episodes/part2/` | 第2部 ep109〜ep120（基幹12本）＋ ep121〜ep144（拡張24本） |
+| `HANDOFF.md` | 引き継ぎ（Gemini・次のエージェント向け。現状の本数と尺、再生成の手順、残り） |
 | `episodes/summary/` | `.5` 総集編（018.5〜120.5、拡張バッチ 144.5〜） |
-| `episodes/history/` | 歴史解説シミュレーション（h01〜h10、ひな形、台本プロンプト、一覧） |
+| `episodes/history/` | 歴史シリーズ：出題編 h01〜h10、解答編 hr01〜hr10（Dの改変の旅）、ひな形、台本プロンプト、一覧 |
 | `scripts/generate.sh` | 一括生成スクリプト |
 | `scripts/script_gen/` | 台本ジェネレータ。第1部（001〜108、総集編.5）と第2部基幹（109〜120、120.5）と拡張（121〜144、144.5）。点数・文章の元データ（`data/`、`data_p2/`）から台本を再生成する。使い方は `scripts/script_gen/README.md` |
-| `scripts/data/` | `part2_expansion.psv`（拡張プロトコル）、`history_events.psv`（歴史候補） |
+| `scripts/data/` | `part2_expansion.psv`（拡張プロトコル）、`history_events.psv`（歴史 出題編）、`history_revisions.psv`（解答編） |
 | `assets/` | 色定義（`colors.md`、`colors.json`）とキャラ画像（`characters/`） |
 | `board/` | 共同作業の連絡板（ルールは [board/README.md](board/README.md)） |
 
@@ -52,7 +55,7 @@ GEN_HISTORY=0 bash scripts/generate.sh           # 歴史解説を生成しな�
 ```
 
 - **拡張を1本足す：** `scripts/data/part2_expansion.psv` に1行足して再実行する。形式は `番号|柱(P/R)|タイトル|応用理論|現在の穴|仕組み|拡張する基幹プロトコル|タイプ相性の根拠`。番号は121から連番で、24本ごとに章と `.5` 総集編が増える。起票ルールは設計書の第6章。
-- **歴史を1本足す：** `scripts/data/history_events.psv` に1行足して再実行する。形式は `ID|年代・場所|出来事|主役のシステム（タイプ）|対応する穴|再演の核になるプロトコル番号|一句のフレーミング`。手順と選定基準は設計書の第7章。
+- **歴史を1本足す：** `history_events.psv` と `history_revisions.psv` に1行ずつ足し、`scripts/script_gen/data_hist/h_data.py` と `hr_data.py` に同じ番号の項目を書いて、`python3 scripts/script_gen/run_history.py` を実行する。
 - 自動生成の一覧（`design/appendix_auto.md`、`episodes/summary/ep144_5_summary.md` 以降、`episodes/history/_index.md`）は毎回更新される。手で書き足すなら `board/` か各エピソードに書く。
 - `EXPANSION_FILE=パス`、`HISTORY_FILE=パス` で別のデータファイルを使える。
 
