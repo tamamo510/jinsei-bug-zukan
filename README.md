@@ -29,6 +29,7 @@
 | :--- | :--- |
 | `design/master_blueprint.md` | 設計書（正本）。コンセプト、9システム、タイプ相性、カリキュラム、採点、拡張構造、歴史派生 |
 | `design/type_chart.md` | タイプ相性表の抜粋（正本は設計書の第3章） |
+| `design/characters.md` | キャラ設定（正本）。見た目（人の身体・物の頭・プリントT）、口ぐせ、進行「未来の声」 |
 | `design/video_script_master_prompt.md` | 台本生成用のマスタープロンプト |
 | `design/appendix_auto.md` | 拡張プロトコルと歴史候補の一覧（自動生成） |
 | `episodes/part1/` | 第1部 ep001〜ep108（108本） |
@@ -54,7 +55,7 @@ GEN_HISTORY=0 bash scripts/generate.sh           # 歴史解説を生成しな�
 - 自動生成の一覧（`design/appendix_auto.md`、`episodes/summary/ep144_5_summary.md` 以降、`episodes/history/_index.md`）は毎回更新される。手で書き足すなら `board/` か各エピソードに書く。
 - `EXPANSION_FILE=パス`、`HISTORY_FILE=パス` で別のデータファイルを使える。
 
-生成数：基本129ファイル（設計書1＋プロンプト1＋第1部108＋基幹12＋総集編7）＋ 拡張24本 ＋ 拡張総集編1 ＋ 歴史13 ＝ 設計書・エピソード計169ファイル（`design/` 4、`episodes/` 165）。
+生成数：基本129ファイル（設計書1＋プロンプト1＋第1部108＋基幹12＋総集編7）＋ 拡張24本 ＋ 拡張総集編1 ＋ 歴史13 ＝ 設計書・エピソード計169ファイル。手書きの `design/characters.md` を含め、`design/` は5、`episodes/` は165。
 
 ## 共同作業
 
