@@ -6,7 +6,7 @@
 """
 import sys, glob, re, os
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import gen
+import gen, letters
 REPO = gen.REPO
 OUT = os.path.join(REPO, 'episodes', 'part1')
 EPS = {}
@@ -23,7 +23,7 @@ def fill_title(n, E):
 
 def nxt_text(n):
     if n == 18: return "次回は第1章の総集編、018.5。18理論と9システムのランキングを発表します。"  # 初版の文言を維持
-    if n == 108: return "次回は第108.5回、第1部の完結総集編。全108回の総合ランキングを発表し、次は、盤そのものを組み直します。"
+    if n == 108: return "次回は第108.5回、第1部の完結総集編。全108回の総合ランキングを発表します。"
     if n % 18 == 0:
         c = n // 18
         return "次回は第%03d.5回、第%d章の総集編。18理論と9システムのランキングを発表します。" % (n, c)
@@ -37,6 +37,7 @@ if __name__ == '__main__':
     for n in only:
         fill_title(n, EPS[n])
         out, tot, dt, ch = gen.gen(EPS[n], nxt_text(n))   # 上限違反はここで AssertionError
+        out, ch = letters.finalize(out)
         if not check:
             open(os.path.join(OUT, 'ep%03d.md' % n), 'w', encoding='utf-8').write(out)
         print(n, tot, sum(tot), dt, ch)
