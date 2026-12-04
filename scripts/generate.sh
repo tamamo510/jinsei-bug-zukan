@@ -1174,7 +1174,8 @@ sync_dir "$PART2_DIR" "$ROOT/episodes/part2" keep
 sync_dir "$EXPANSION_DIR" "$ROOT/episodes/part2" keep
 for f in "$SUMMARY_DIR"/*.md; do
   b="$(basename "$f")"; n="${b#ep}"; n=$((10#${n%%_*}))
-  if [ "$n" -ge "$EXPANSION_START" ]; then sync_one "$f" "$ROOT/episodes/summary" overwrite; else sync_one "$f" "$ROOT/episodes/summary" keep; fi
+  # 台本つきのバッチ総集編（「動画台本（フル）」を含むもの）は上書きしない。再生成は scripts/script_gen/run_part2x.py summary
+  if [ "$n" -ge "$EXPANSION_START" ] && ! grep -q "動画台本（フル）" "$ROOT/episodes/summary/$b" 2>/dev/null; then sync_one "$f" "$ROOT/episodes/summary" overwrite; else sync_one "$f" "$ROOT/episodes/summary" keep; fi
 done
 for f in "$HISTORY_DIR"/*.md; do
   [ -f "$f" ] || continue
