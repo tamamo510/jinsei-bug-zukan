@@ -38,7 +38,7 @@
 | `episodes/history/` | 歴史解説シミュレーション（h01〜h10、ひな形、台本プロンプト、一覧） |
 | `scripts/generate.sh` | 一括生成スクリプト |
 | `scripts/data/` | `part2_expansion.psv`（拡張プロトコル）、`history_events.psv`（歴史候補） |
-| `assets/` | 色定義（`colors.md`、`colors.json`） |
+| `assets/` | 色定義（`colors.md`、`colors.json`）とキャラ画像（`characters/`） |
 | `board/` | 共同作業の連絡板（ルールは [board/README.md](board/README.md)） |
 
 ## 再生成とエピソードの追加
