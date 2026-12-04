@@ -1,6 +1,6 @@
 # 歴史シリーズ 第2部：「Dの改変の旅」
 
-歴史シリーズの出題編（H01〜H10）に対する解答編の設計である。本文（hr01.md〜hr10.md）は、この文書と `episodes/history/_template_revision.md` に従って後から書く。本ファイルでは本文を書かない。
+歴史シリーズの出題編（H01〜H10）に対する解答編の設計である。本文（hr01.md〜hr10.md）は、この文書と `episodes/history/_template_revision.md` に従って書いた。本ファイルでは本文を書かない。
 
 関連する正本：
 - 出題編の手順と選定基準：`design/master_blueprint.md` 第7章
@@ -129,7 +129,7 @@
 | HR09 | H09 | 2008年・アメリカ | リーマン・ショック | F04 F05 | 123 112 113 125 |
 | HR10 | H10 | 1637〜1638年・日本 | 島原・天草一揆 | F06 F10 | 136 118 114 141 |
 
-本文はまだ置かない。置くときのファイル名は `episodes/history/hr01.md`〜`hr10.md`（小文字、ゼロ埋め2桁）である。
+本文は `episodes/history/hr01.md`〜`hr10.md`（小文字、ゼロ埋め2桁）にある。
 
 ---
 
@@ -170,7 +170,7 @@
 
 `scripts/generate.sh` は、`episodes/history/_index.md` を毎回、出題編（`history_events.psv`）と解答編（`history_revisions.psv`）の表の両方で書き出す。再実行しても第2部の表は消えない。このファイルだけは一覧として上書きする。出題編の `h01.md`〜や解答編のひな形など、既存の本文・ひな形は上書きしない（`FORCE=1` のときだけ、スクリプトが生成する側のファイルを作り直す）。
 
-本文 `hr01.md`〜`hr10.md` はまだ置かない。スクリプトも解答編の本文ファイルは作らない。
+本文 `hr01.md`〜`hr10.md` は `scripts/generate.sh` では作らない。`scripts/script_gen/run_history.py` が、`scripts/script_gen/data_hist/hr_data.py`（改変前の5軸と、一手ごとに閉じる軸）と上の2つの psv から書く。点数は、そのデータから計算する。
 
 解答編のデータ行形式：
 

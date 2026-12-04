@@ -8,7 +8,7 @@
 # フラグ: GEN_PART2_EXPANSION=0 / GEN_HISTORY=0 で拡張・歴史派生を生成しない
 # 実行方法: リポジトリのルートで  bash scripts/generate.sh
 #   出力: design/（設計書・台本プロンプト・付録）、episodes/part1・part2・summary・history
-#   既存ファイルは上書きしない（執筆済みの本文を守る）。ひな形から作り直すときは FORCE=1 bash scripts/generate.sh
+#   既存ファイルは上書きしない（執筆済みの本文を守る）。ひな形から作り直すときは FORCE=1 FORCE_CONFIRM=yes [FORCE_ONLY='episodes/part1/ep00[1-9]'] bash scripts/generate.sh（上書き前のファイルは BACKUP_DIR に退避。FORCE_ONLY で対象を絞れる）
 #   例外として、自動生成の一覧（design/appendix_auto.md、拡張バッチ総集編 144.5〜、歴史の _index.md）は毎回更新する。
 #   歴史の _index.md は出題編と解答編（第2部「Dの改変の旅」）の表を両方書き出す。再実行しても第2部の表は消えない。
 #   データファイル: scripts/data/part2_expansion.psv、scripts/data/history_events.psv（出題編）、scripts/data/history_revisions.psv（解答編）。1行足して再実行すると一覧が増える。
@@ -20,6 +20,14 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 FORCE="${FORCE:-0}"
+# FORCE=1 は執筆済みの本文を上書きする。誤って全消しにしないため、確認の合図（FORCE_CONFIRM=yes）が要る。
+# 上書き前のファイルは BACKUP_DIR（既定：/tmp/jinsei_generate_backup_日時）に退避する。FORCE_ONLY=正規表現 で、上書きする対象のパスを絞れる。
+FORCE_ONLY="${FORCE_ONLY:-.}"
+BACKUP_DIR="${BACKUP_DIR:-${TMPDIR:-/tmp}/jinsei_generate_backup_$(date +%Y%m%d_%H%M%S)}"
+if [ "$FORCE" = "1" ] && [ "${FORCE_CONFIRM:-}" != "yes" ]; then
+  echo "FORCE=1 は執筆済みの本文を上書きします。続けるには FORCE_CONFIRM=yes を付け、必要なら FORCE_ONLY=正規表現 で対象を絞ってください。" >&2
+  exit 2
+fi
 PROJECT_DIR="$STAGE"
 PART1_DIR="$PROJECT_DIR/part1_old_world"
 PART2_DIR="$PROJECT_DIR/part2_new_world"
@@ -148,7 +156,7 @@ Cの結束（虫＋岩）は、Aの岩（法の礎）の上に数の論理（虫
    綺麗事で頭お花畑（草）、自然の摂理をねじ曲げ歪みを大きくし（エスパー）、他責思考で弱肉強食を真逆にしようとする（悪）。虫に8倍で突かれて即死する。 その天敵である結束（C）を擁護して防御を外す構造を持ち、被害の発生と再現性は自ら下がる。頭はネオン柄の風船に「理想」（どぎつい衝突柄。泥汚れや貶めの醜化はしない）。プリントTは同じネオン柄に名前「現代リベラル」。口ぐせ：「みんな同じはずだよ」。
 
 ### 3-6. Dの具体設計：蠱毒の鍋を割る（鋼灰＋青紫）
-- **進行と姿:** 第1部の進行は「未来の声」（設計Dの声とシルエット。進行としてはタイプを出さず採点しない。口調は中立）。本体は第2部の109で現す。頭は鋼の装甲球体（理想のネオン風船の正しい進化。回路の竜の目は面の丸枠の外。面に「設計」）。頭身は他の9体と同じ。プリントTはサイバーなラグラン（鋼灰の胴、赤と青の差し色、名札のみ。炎の紋は付けない）。詳細は design/characters.md。
+- **進行と姿:** 第1部の進行は「未来の声」（設計Dの声とシルエット。進行としてはタイプを出さず採点しない。口調は中立）。本体は第2部の109で現す。頭は鋼の装甲球体（理想のネオン風船の正しい進化。デジモンでいえば、ネオンがスカルグレイモン、Dがメタルグレイモン。シアン〜青紫の発光回路。目は付けない。面に「設計」）。頭身は他の9体と同じ。プリントTはサイバーなラグラン（鋼灰の胴、赤と青の差し色、名札のみ。炎の紋は付けない）。詳細は design/characters.md。
 - **基本方針:** 弱肉強食とスペックの差は消さない。世界のルール（基盤）はそのまま残す。Dは、スペックの差を使った捕食が得にならないように、利得構造を設計する。全員を平等にするのではなく、捕食より遵守が得になる状態を唯一の均衡にする。
 - **蠱毒の鍋の構造（子ども向けの言い方）:** 鍋のなかで虫がけんかして、最後に残った一匹が一番強い毒になる。現実では、法（A）が事後にしか動けない間に、結束（C）が掟と数で抑え込み、受容（B）とリベラルは搾取される。悪を悪で相殺して回り続ける。これが旧世界の108の欠陥の全体像である。
 - **鍋を割る3つの動作:**
@@ -993,8 +1001,10 @@ EOF
 cat << 'EOF' > "$HISTORY_DIR/_template.md"
 # 【歴史解説 H◯◯】出来事名（年代・場所）
 
-## 0. 一句のフレーミング
-- 
+## 0. 動画メタ
+- 想定尺：
+- 一句のフレーミング：
+- 進行・使うキャラ（構造の擬人化）・色分け・サムネ案：
 
 ## 1. 史実（事実のみ：日付・場所・当事者・出来事。出典のある事実だけを書く）
 - 
@@ -1023,6 +1033,9 @@ cat << 'EOF' > "$HISTORY_DIR/_template.md"
 ## 7. 2つのカウンターフレーズ（子ども向け）
 - ①
 - ②
+
+## 8. 動画台本（フル）
+- 6幕。台本は scripts/script_gen/run_history.py が data_hist/h_data.py から書く。
 EOF
   HISTORY_META_COUNT=$((HISTORY_META_COUNT + 1))
 
@@ -1038,8 +1051,8 @@ cat << 'EOF' > "$HISTORY_DIR/_script_prompt.md"
 - タイプと色：A 規律＝岩（茶）、B 祈り＝草（緑）、C＝結束（虫＋岩・黄緑＋茶）、現代リベラル＝草＋エスパー＋悪（緑＋ピンク＋黒）、D＝鋼＋ドラゴン（鋼灰＋青紫）。倍率は master_blueprint.md 第3章の表を使う。
 - 宗教は制度の構造として描く。信徒の人柄・善悪は描かない。宗教に悪・闇・光・善のラベルを付けない。Cは「結束」と表示する。
 - 責任は人物ではなく、制度・手続き・ルールの設計に置く。
-- 進行は「未来の声」（設計D）。第1部と同時に出すときは声とシルエットのみ。再演で設計の手を示すときに本体を出してよい。本体の頭は鋼の装甲球体（理想の風船の正しい進化。回路の竜の目、面に「設計」）、プリントTはサイバーなラグラン（鋼灰の胴、赤と青の差し色）に名札「D 次世代設計」のみ。頭身は他の9体と同じ。炎の見た目は付けない。
-- 盤上の9ロール＋Dの見た目は design/characters.md（身体は人、頭は物、タイプ色のプリントT。面にカテゴリ名（字・サイズ・丸枠は統一）。表情は🗨️の絵文字だけ。Tに紋は付けない。聖なる記号は使わない）。
+- 進行は「未来の声」（設計D）。第1部と同時に出すときは声とシルエットのみ。再演で設計の手を示すときに本体を出してよい。本体の頭は鋼の装甲球体（理想の風船の正しい進化。シアン〜青紫の発光回路、目は付けない、面に「設計」）、プリントTはサイバーなラグラン（鋼灰の胴、赤と青の差し色）に名札「D 次世代設計」のみ。頭身は他の9体と同じ。炎の見た目は付けない。
+- 盤上の9ロール＋Dの見た目は design/characters.md（身体は人、頭は物、タイプ色のプリントT。聖なる記号は使わない）。
 - 小学生〜中学生が読める言葉で、色分けを使う。
 EOF
   HISTORY_META_COUNT=$((HISTORY_META_COUNT + 1))
@@ -1057,8 +1070,10 @@ EOF
     cat << EOF > "$HISTORY_DIR/h${HID}.md"
 # 【歴史解説 H${HID}】${HEVENT}（${HWHEN}）
 
-## 0. 一句のフレーミング
-- ${HFRAME}
+## 0. 動画メタ
+- 想定尺：
+- 一句のフレーミング：${HFRAME}
+- 進行・使うキャラ（構造の擬人化）・色分け・サムネ案：
 
 ## 1. 史実（事実のみ：日付・場所・当事者・出来事。出典のある事実だけを書く）
 - ${HWHEN}：${HEVENT}
@@ -1084,6 +1099,9 @@ EOF
 ## 7. 2つのカウンターフレーズ（子ども向け）
 - ①
 - ②
+
+## 8. 動画台本（フル）
+- 6幕。台本は scripts/script_gen/run_history.py が data_hist/h_data.py から書く。
 EOF
     echo "| ${HID} | ${HWHEN} | ${HEVENT} | ${HROLE} | ${HHOLE} | ${HPROTO} | ${HFRAME} |" >> "$HISTORY_DIR/_index.md"
     HISTORY_COUNT=$((HISTORY_COUNT + 1))
@@ -1095,12 +1113,12 @@ EOF
     echo ""
     echo "# 歴史シリーズ 第2部：「Dの改変の旅」（解答編）"
     echo ""
-    echo "出題編（上表の H01〜H10）と同じ出来事を、すべての詰みを見て最適解を知っている「繰り返す者」である設計Dが、裁量ゼロのルールと、誰でも監査できる改ざん不能の記録で書き換える旅である。設計の正本は [\`design/history_part2_d_journey.md\`](../../design/history_part2_d_journey.md)。ひな形は [\`_template_revision.md\`](_template_revision.md)。本文（\`hr01.md\`〜\`hr10.md\`）はまだ置かない。"
+    echo "出題編（上表の H01〜H10）と同じ出来事を、すべての詰みを見て最適解を知っている「繰り返す者」である設計Dが、裁量ゼロのルールと、誰でも監査できる改ざん不能の記録で書き換える旅である。設計の正本は [\`design/history_part2_d_journey.md\`](../../design/history_part2_d_journey.md)。ひな形は [\`_template_revision.md\`](_template_revision.md)。本文は \`hr01.md\`〜\`hr10.md\`（台本は \`scripts/script_gen/run_history.py\` が \`data_hist/hr_data.py\` から書く。採点は、改変前の5軸と、一手ごとに閉じる軸から計算する）。"
     echo ""
     echo "ひぐらしのなく頃にでいえば、上表が出題編（無印）、本表が解答編である。Dの位置は梨花・沙都子・うみねこの魔女に近いが、魔女の意志や気まぐれでは動かない。人間が目標を決め、AIが検知・執行・記録し、全員が記録を監査する。"
     echo ""
-    echo "| ID | 出題編 | 年代・場所 | 出来事 | 初期手札（出題編の再演の核） | ファイル |"
-    echo "| :-: | :-: | :--- | :--- | :--- | :--- |"
+    echo "| ID | 出題編 | 年代・場所 | 出来事 | 初期手札（出題編の再演の核） | 改変の一句 | ファイル |"
+    echo "| :-: | :-: | :--- | :--- | :--- | :--- | :--- |"
   } >> "$HISTORY_DIR/_index.md"
 
   while IFS='|' read -r RID RSRC RWHEN REVENT RPROTO RFRAME || [ -n "${RID:-}" ]; do
@@ -1110,7 +1128,7 @@ EOF
     if [[ "$rid" =~ ^[0-9]+$ ]]; then
       rid="$(printf '%02d' "$((10#$rid))")"
     fi
-    echo "| HR${rid} | ${RSRC} | ${RWHEN} | ${REVENT} | ${RPROTO} | hr${rid}.md |" >> "$HISTORY_DIR/_index.md"
+    echo "| HR${rid} | ${RSRC} | ${RWHEN} | ${REVENT} | ${RPROTO} | ${RFRAME} | hr${rid}.md |" >> "$HISTORY_DIR/_index.md"
     HISTORY_REVISION_COUNT=$((HISTORY_REVISION_COUNT + 1))
   done < "$HISTORY_REVISION_FILE"
 
@@ -1142,7 +1160,7 @@ fi
 } > "$PROJECT_DIR/appendix_auto.md"
 
 # ------------------------------------------------------------------------------
-# 同期：一時ディレクトリ → リポジトリ（既存ファイルは上書きしない。FORCE=1 で全上書き）
+# 同期：一時ディレクトリ → リポジトリ（既存ファイルは上書きしない。FORCE=1 FORCE_CONFIRM=yes のときだけ、対象を退避してから上書き）
 # ------------------------------------------------------------------------------
 SYNC_WRITTEN=0
 SYNC_KEPT=0
@@ -1150,7 +1168,14 @@ sync_one() { # 元ファイル 先ディレクトリ モード(keep|overwrite)
   local f="$1" dst="$2" mode="$3" b
   b="$(basename "$f")"
   mkdir -p "$dst"
-  if [ "$mode" = "overwrite" ] || [ "$FORCE" = "1" ] || [ ! -e "$dst/$b" ]; then
+  if [ "$mode" = "overwrite" ] || [ ! -e "$dst/$b" ]; then
+    cp "$f" "$dst/$b"
+    SYNC_WRITTEN=$((SYNC_WRITTEN + 1))
+  elif [ "$FORCE" = "1" ] && echo "$dst/$b" | grep -Eq "$FORCE_ONLY"; then
+    if ! cmp -s "$f" "$dst/$b"; then
+      mkdir -p "$BACKUP_DIR/${dst#$ROOT/}"
+      cp "$dst/$b" "$BACKUP_DIR/${dst#$ROOT/}/$b"
+    fi
     cp "$f" "$dst/$b"
     SYNC_WRITTEN=$((SYNC_WRITTEN + 1))
   else
