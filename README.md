@@ -37,7 +37,7 @@
 | `episodes/summary/` | `.5` 総集編（018.5〜120.5、拡張バッチ 144.5〜） |
 | `episodes/history/` | 歴史解説シミュレーション（h01〜h10、ひな形、台本プロンプト、一覧） |
 | `scripts/generate.sh` | 一括生成スクリプト |
-| `scripts/script_gen/` | 台本ジェネレータ。第1部（001〜108、総集編.5）と第2部基幹（109〜120、120.5）。点数・文章の元データ（`data/`、`data_p2/`）から台本を再生成する。使い方は `scripts/script_gen/README.md` |
+| `scripts/script_gen/` | 台本ジェネレータ。第1部（001〜108、総集編.5）と第2部基幹（109〜120、120.5）と拡張（121〜144、144.5）。点数・文章の元データ（`data/`、`data_p2/`）から台本を再生成する。使い方は `scripts/script_gen/README.md` |
 | `scripts/data/` | `part2_expansion.psv`（拡張プロトコル）、`history_events.psv`（歴史候補） |
 | `assets/` | 色定義（`colors.md`、`colors.json`）とキャラ画像（`characters/`） |
 | `board/` | 共同作業の連絡板（ルールは [board/README.md](board/README.md)） |
