@@ -6,6 +6,7 @@
 章ごとの総集編（018.5〜090.5）は summarize.py。
 """
 import sys, os, re
+import preface, letters
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import summarize as S
 import gen
@@ -44,27 +45,25 @@ def build():
     fm = dict(a=aA, C=C, ax=axA, z=z, best=best, f5=f5)
     L = []
     L.append("# 【108.5】第6章・第1部完結 総集編（091〜108 ＆ 全108理論統合）：人間製ルールの脆弱性完全マップ\n")
-    L.append("## 0. 動画メタ\n- 想定尺：__DUR__（3〜4分の完結総集編）\n- 共通仕様：`design/script_common.md`\n- 進行：未来の声（設計Dの声とシルエットのみ。順位には混ぜない）。最後に、第2部（109）で本体を現すと渡す。\n")
+    L.append("## 0. 動画メタ\n- 想定尺：__DUR__（3〜4分の完結総集編）\n- 共通仕様：`design/script_common.md`\n- 進行：未来の声（声とシルエットのみ）。\n")
     L.append("## 1. 第6章 18理論 × 9システム 評価マトリクス（各回の5軸合計 /10）\n")
     L.append("| No. | ゲーム理論テーマ | " + " | ".join(short) + " |"); L.append("| :-: | :--- | " + " | ".join([":-:"]*9) + " |")
     for n in r6:
         L.append("| %03d | %s | " % (n, EPS[n]['term'].split('（')[0]) + " | ".join(str(x) for x in T6[n-91]) + " |")
     L.append("| **平均** | **総合スコア** | " + " | ".join("**%.1f**" % x for x in a6) + " |")
-    L.append("\n参考：D 設計は18回すべて10点（順位に混ぜない）。")
     L.append("\n## 2. 章内ランキング（第6章・平均点の高い順）")
     for i in o6: L.append("%d. %s（%.1f点／合計%d点）" % (rank6[i], SYS[i][1], a6[i], s6[i]))
-    L.append("\n（同率は同順位。点数は各回の5軸合計。平均は小数第1位。採点ルールは設計書 第5章。Dは参考で、順位に混ぜない。）\n")
+    L.append("\n（同率は同順位。点数は各回の5軸合計。平均は小数第1位。採点ルールは設計書 第5章。）\n")
     L.append("## 3. 第6章の傾向分析と脆弱性マップ")
     L.append("\n| システム | ①発生 | ②回復 | ③やり得 | ④穴・更新 | ⑤再現性 |"); L.append("| :--- | :-: | :-: | :-: | :-: | :-: |")
     for i in range(9): L.append("| %s | " % SYS[i][1] + " | ".join("%.2f" % v for v in ax6[i]) + " |")
-    L.append("| 参考：設計 | 2.00 | 2.00 | 2.00 | 2.00 | 2.00 |\n")
+    L.append("")
     for t in CH[6]['analysis']: L.append("- " + t.format(a=a6, ax=ax6))
     L.append("")
     L.append("## 4. 全108回 総合スコアランキング（第1部の最終順位）")
-    L.append("第1部108回の平均点（小数第1位）で順位を付ける。同率は同順位。Dの参考点は混ぜない。\n")
+    L.append("第1部108回の平均点（小数第1位）で順位を付ける。同率は同順位。\n")
     L.append("| 順位 | システム | 全108回の平均 | 合計点 | ①発生の平均 | ②回復の平均 | ③やり得の平均 | ④穴・更新の平均 | ⑤再現性の平均 |"); L.append("| :-: | :--- | :-: | :-: | :-: | :-: | :-: | :-: | :-: |")
     for i in oA: L.append("| %d | %s | **%.1f** | %d | " % (rankA[i], SYS[i][1], aA[i], sA[i]) + " | ".join("%.2f" % v for v in axA[i]) + " |")
-    L.append("| 参考 | 設計（順位外） | 10.0 | 1080 | 2.00 | 2.00 | 2.00 | 2.00 | 2.00 |")
     L.append("\n## 5. 章ごとの推移（各章18回の平均）\n")
     L.append("| システム | 第1章 | 第2章 | 第3章 | 第4章 | 第5章 | 第6章 | 全108回 |"); L.append("| :--- | :-: | :-: | :-: | :-: | :-: | :-: | :-: |")
     for i in range(9): L.append("| %s | " % SYS[i][1] + " | ".join("%.1f" % C[c][i] for c in range(6)) + " | **%.1f** |" % aA[i])
@@ -77,6 +76,7 @@ def build():
     def V(x): S_.append(x); sp.append(x)
     def narr(t): V("🎙️ 未来の声：「%s」" % t.replace("「", "『").replace("」", "』"))
     S_.append("## 7. 動画台本（第1部 完結総集編）\n")
+    preface.add(S_, V, full=True)
     S_.append("### 【第1幕】完結総集編の開き（約20秒）")
     S_.append("🎬 108枚のカードが盤上に並び、鋼灰のシルエット（未来の声）が青紫の回路光とともに現れる。")
     narr("先人の失敗データから学ぶ人生攻略、第1部の完結総集編です。108の理論を、9つのルールが同じ盤面で受けた結果を、すべて合わせて見ます。点数は5つの軸、各0〜2点、合計10点。")
@@ -100,10 +100,10 @@ def build():
     S_.append("📺 ヒートマップ：行＝9システム、列＝①〜⑤（平均0.00〜2.00）")
     S_.append("🖼️ 共通ブロック＋「左に折れ線グラフ、右に9行5列のヒートマップ。行の左端にキャラの小さな顔アイコン。0は赤、2は青。」")
     S_.append("")
-    S_.append("### 【第4幕】第2部へ（約40秒）")
+    S_.append("### 【第4幕】第2部へ（約30秒）")
     S_.append("🎬 9人が盤の端に並ぶ。鋼灰のシルエットが前へ出て、青紫の回路光が盤全体に走る。")
     for t in P1['handoff']: narr(t.format(**fm))
-    S_.append("📺 次パート予告：第2部 次世代ルール設計編【109〜】／第109回『逆算設計』／未来の声＝設計D、本体を現す")
+    S_.append("📺 次パート予告：第2部【109〜】／第109回『逆算設計』")
     S_.append("🖼️ 共通ブロック＋「9人の集合カット。シルエットの輪郭が、人の身体と鋼の装甲球体の頭、蛍光の回路が走るラグランTの本体に変わりかける。目は付けない。」")
     ch = 0
     for l in sp:
@@ -116,6 +116,7 @@ def build():
 
 def write():
     out, a6, aA, rankA, ch = build()
+    out, ch = letters.finalize(out)
     p = os.path.join(gen.REPO, 'episodes', 'summary', 'ep108_5_summary.md')
     open(p, 'w', encoding='utf-8').write(out)
     print(p, "第6章", a6, "全108回", aA, rankA, ch)
