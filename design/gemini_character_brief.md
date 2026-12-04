@@ -1,7 +1,7 @@
 # Gemini委託用　キャラクター画像ブリーフ
 
 シリーズ：『人生攻略バグ図鑑 ～108の詰みルートと次世代プロトコル～』
-対象：9システム＋設計（D）の10体、および理想の喜怒哀楽見本
+対象：9システム＋最適の10体、および理想の喜怒哀楽見本
 日付：2026-12-04（Asia/Tokyo）
 依頼：現状画像を参考に、下記の目標仕様と未解決課題を満たすキャラクター画像を新規に描き直す
 
@@ -23,14 +23,14 @@
 - Tシャツにワンポイントの紋は付けない。天秤・鐘・鏡バッジ・ガラス紋・掟／席／年のバッジなど、頭と重複するマークはTに載せない。載せるのはシステムの名札と、カテゴリの色・柄だけ。
 - 宗教を悪・闇・光・善と呼ばない。貶めるための汚しや醜化はしない。
 - 結束にベストは使わない。掟ボード・席札・年輪・「先輩」の腕章は頭にもTにも付けない。
-- 設計の見た目に炎・炎のビーム・赤いベゼルは付けない（ショートして見えるため。炎はタイプ相性の話であり、絵には出さない）。
-- 設計の頭に目は付けない（回路で描いた竜の目、文字の横のうっすらした目も含めて禁止）。
+- 最適の見た目に炎・炎のビーム・赤いベゼルは付けない（ショートして見えるため。炎はタイプ相性の話であり、絵には出さない）。
+- 最適の頭に目は付けない（回路で描いた竜の目、文字の横のうっすらした目も含めて禁止）。
 
 ### 1-2. 共通ルール
 
 - **身体は人。頭は物。**
-- **頭身とサイズは10体とも同じ。** 頭の直径と、胴・腕・脚の比率を揃える。設計（D）だけ頭が大きい／小さい、または全体のスケールが違う、は禁止。
-- **面（顔の位置）にはカテゴリの表示名を大きく書く。** 規律／祈り／理想／結束／設計。字は Noto Sans CJK Bold（または同等の太ゴシック）。サイズ・字の太さ・白い丸枠（黒の細枠）は10体とも同じ。丸枠は頭の幾何中心に置く。文字は丸枠の正中央（上下左右のずれ禁止）。
+- **頭身とサイズは10体とも同じ。** 頭の直径と、胴・腕・脚の比率を揃える。最適だけ頭が大きい／小さい、または全体のスケールが違う、は禁止。
+- **面（顔の位置）にはカテゴリの表示名を大きく書く。** 規律／祈り／理想／結束／最適。字は Noto Sans CJK Bold（または同等の太ゴシック）。サイズ・字の太さ・白い丸枠（黒の細枠）は10体とも同じ。丸枠は頭の幾何中心に置く。文字は丸枠の正中央（上下左右のずれ禁止）。
 - **Tシャツの名札はシステムの名前だけ。** 白地・黒文字の角丸長方形。位置は胸の中央（みぞおちより少し上）。10体とも同じ高さ、同じ左右中央、同じバッジサイズ。2行になる名前（「ハンムラビ／法典」「現代／リベラル」）も、1行の名前と同じバッジ寸法に収める。名札以外の紋はTに付けない。
 - **靴は全員スニーカー。**
 - **服装はタイプ色のプリントT。** 識別用の服装ワンポイント（袈裟の肩掛け、狩衣風の肩衣、修道服の襟とケープ、ターバン、サリーの肩掛け、漢服の交領、設計のラグラン差し色）は上半身に付ける。下は全員ショートパンツ＋スニーカーで揃える（神道の白袴はやめる）。
@@ -46,7 +46,7 @@
 | B 祈りチーム | 祈り | 草 | 緑 | `#78C850` |
 | 現代リベラル | 理想 | 草＋エスパー＋悪 | 緑＋ピンク＋黒（混ぜるな危険） | `#78C850` `#F85888` `#705848` |
 | C 結束三人衆 | 結束 | 虫＋岩 | 黄緑＋茶 | `#A8B820` `#B8A038` |
-| D 設計係 | 設計 | 鋼＋ドラゴン | 鋼灰＋青紫（ラグランの差し色は赤と青） | `#B8B8D0` `#7038F8` |
+| 最適係 | 設計 | 鋼＋ドラゴン | 鋼灰＋青紫（ラグランの差し色は赤と青） | `#B8B8D0` `#7038F8` |
 
 技タイプの色（参考。設計の絵に炎は描かない）：炎 `#F08030`、悪 `#705848`、エスパー `#F85888`。
 
@@ -125,20 +125,20 @@
 - 服：同じネオンの衝突柄のプリントTとショートパンツ。ネオンのスニーカー。
 - 名札：「現代リベラル」（2行可）。位置・サイズだけ共通ルールに揃える。Tに紋は付けない。
 - ポーズ：両腕を大きく開く（「みんな仲良く」の姿勢）。
-- 位置づけ：ネオンは同じ丸い頭の系統が**崩れた進化**（デジモンでいえばスカルグレイモン）。デザイン自体は残す。正しい進化は設計（D）の側である。
+- 位置づけ：ネオンは同じ丸い頭の系統が**崩れた進化**（デジモンでいえばスカルグレイモン）。デザイン自体は残す。正しい進化は最適の側である。
 
-#### 10 D 次世代設計（設計係／進行名「未来の声」）
+#### 10 最適（最適係／進行名「未来の声」）
 
-- 区分：設計（鋼＋ドラゴン・鋼灰＋青紫）。第2部の主役。109で本体を現す。
+- 区分：最適（鋼＋ドラゴン・鋼灰＋青紫）。第2部の主役。109で本体を現す。
 - **系譜：** 理想のネオン柄の風船は、崩れた進化（スカルグレイモン）。Dは同じ系統の**正しい進化（メタルグレイモン）**。丸い頭の身体計画を引き継ぎ、どぎついネオンを捨てて、清潔なサイバー／装甲の鋼に精錬する。差し色はドラゴンの赤と青。**蛍光に光る回路と継ぎ目を入れ、理想のネオンより強く、進化後に見えるようにする。** ネオンの衝突柄は使わない。
-- 頭：大きな鋼の装甲球体（理想の風船が清潔な金属へ進化した姿）。プレートの継ぎ目と、**シアン〜青紫の蛍光に発光する回路**。面の中央に「設計」。**目は一切付けない**（回路の竜の目、文字の右のうっすらした目も消す）。炎・赤いベゼルは付けない。頭の大きさは他の9体と同じ。
+- 頭：大きな鋼の装甲球体（理想の風船が清潔な金属へ進化した姿）。プレートの継ぎ目と、**シアン〜青紫の蛍光に発光する回路**。面の中央に「最適」。**目は一切付けない**（回路の竜の目、文字の右のうっすらした目も消す）。炎・赤いベゼルは付けない。頭の大きさは他の9体と同じ。
 - 服：サイバーなラグランT。胴は鋼灰 `#B8B8D0`。袖とラインに竜の差し色（赤と青）を入れ、これも蛍光に光らせる。鋼＋ドラゴンと一目でわかるようにする。灰色のショートパンツ。鋼灰〜青寄りのスニーカー。
-- 名札：「D 次世代設計」。位置・サイズは共通ルール。炎や紋は付けない。
+- 名札：「最適」。位置・サイズは共通ルール。炎や紋は付けない。
 - ポーズ：両手を体の脇に下ろし、まっすぐ立つ（静かな手順）。頭身・全体のスケールは他の9体と完全に同じ。
 
-### 1-5. 設計（D）の進化の意図
+### 1-5. 最適の進化の意図
 
-理想のネオンは「悪い方向への進化」である。デジモンでいえばスカルグレイモン。本当の進化はメタルグレイモンであり、それが設計（D）である。
+理想のネオンは「悪い方向への進化」である。デジモンでいえばスカルグレイモン。本当の進化はメタルグレイモンであり、それが最適である。
 
 だからDは、理想より地味・弱い・後回しに見えてはならない。清潔な鋼の装甲、蛍光の回路光、ラグランの赤と青の発光で、ネオンの衝突より一段上の完成形に見せる。頭身を揃えたうえで、質感と光で差を出す。
 
@@ -150,7 +150,7 @@
 
 ### `00_lineup.png`（2745×1950）
 
-2段×5体の全身並び。上段が規律2人と祈り3人、下段が結束3人と理想と設計。タイトルは「人生攻略バグ図鑑 9システム＋設計」。カテゴリ名のラベルが各体の上にある。頭身はおおむね揃ってきたが、名札の位置と大きさはばらつき、結束3人の頭は六角形ではなく八角形、設計は理想のネオンより鈍く見える。
+2段×5体の全身並び。上段が規律2人と祈り3人、下段が結束3人と理想と最適。タイトルは「人生攻略バグ図鑑 9システム＋最適」。カテゴリ名のラベルが各体の上にある。頭身はおおむね揃ってきたが、名札の位置と大きさはばらつき、結束3人の頭は六角形ではなく八角形、設計は理想のネオンより鈍く見える。
 
 ### `01_ハンムラビ法典.png`（864×1152）
 
@@ -190,7 +190,7 @@
 
 ### `10_D次世代設計.png`（864×1152）
 
-鋼の球体の頭、面に「設計」。青紫の回路はあるが発光が弱く、理想のネオンより鈍く弱い。**「設計」の文字の右側に、小さくうっすらした目がある。** 鋼灰のラグランTに青の袖と細い赤のライン、灰色のショートパンツ、灰色のスニーカー。両手は脇。頭身は他に近づいたが、サイバー感と「正しい進化」の強さは足りない。
+鋼の球体の頭、面に「最適」。青紫の回路はあるが発光が弱く、理想のネオンより鈍く弱い。**「最適」の文字の右側に、小さくうっすらした目がある。** 鋼灰のラグランTに青の袖と細い赤のライン、灰色のショートパンツ、灰色のスニーカー。両手は脇。頭身は他に近づいたが、サイバー感と「正しい進化」の強さは足りない。
 
 ### `11_理想_表情サンプル.png`（1070×1476）
 
@@ -208,7 +208,7 @@
 4. **神道：上半分に服モチーフを入れ、下はズボンで統一する。** 今の白袴はやめる。仏教の袈裟、キリスト教の襟とケープと同じ層で、白い狩衣風の肩衣（または白い肩掛け）をTの上に足す。下は緑のショートパンツ。下駄は使わない。
 5. **キリスト教：ステンドグラスがくすみすぎて、ステンドグラスだとわからない。** 光が透ける宝石色で、華やかでクリアにする。十字・人物は付けない。ロゴのような原色のごちゃごちゃにも戻さない。
 6. **結束3人衆：頭が八角形のまま。** 外形を正六角形のハニカム（1セル）にする。表面のセルも六角。ターバンを巻いても外形は六角を保つ。
-7. **設計（D）：**
+7. **最適：**
    - 顔の文字の右側にある、小さくうっすらした目が変なので消す。目は一切付けない。
    - サイバー感が弱い。蛍光に光る回路・継ぎ目・ラグランの差し色を入れる。
    - 理想のネオンより弱そうに見えないようにする（ネオンは崩れた進化、Dは正しい進化）。
@@ -309,20 +309,20 @@ Character 08 儒教, role: seniority keeper of the 結束 trio. Head outer silho
 Character 09 現代リベラル, role: "everyone get along" committee. KEEP the current neon design: a round balloon head covered in clashing, loud, tasteless neon patterns (hot pink, lime, purple stripes, dots, zigzags). This is the most complete design in the set; do not redesign the patterns, colors, or balloon shape. Do not add dirt or ugly distortion. Centered circle reads 理想, text perfectly centered. Same neon-clash T-shirt and shorts, neon sneakers. Name tag: 現代リベラル (two lines allowed), moved only if needed so it matches the UNIFIED tag position and size. Pose: both arms wide open. This neon look is the CORRUPTED evolution of the round-head line (like SkullGreymon). Leave it as is. The true evolution is character 10.
 ```
 
-**10 D 次世代設計**（出力：`10_D次世代設計.png`、864×1152。参考：`current/10_D次世代設計.png`）
+**10 最適**（出力：`10_D次世代設計.png`、864×1152。参考：`current/10_D次世代設計.png`）
 
 ```
-Character 10 D 次世代設計, role: designer / "voice of the future". This is the TRUE evolution of the same round-head line as 09 (like MetalGreymon). 09's neon is the corrupted evolution (like SkullGreymon). D must look STRONGER and more complete than the neon, not weaker or plainer.
+Character 10 最適, role: designer / "voice of the future". This is the TRUE evolution of the same round-head line as 09 (like MetalGreymon). 09's neon is the corrupted evolution (like SkullGreymon). D must look STRONGER and more complete than the neon, not weaker or plainer.
 
 Head: a steel-armored sphere, same size as the other heads (same head-to-body ratio as all nine others). Clean metal plates and seams. Fluorescent glowing circuits in cyan to blue-purple, light-emitting, cyber, clearly lit (electroluminescent). Centered circle reads 設計, text perfectly centered. Do NOT draw any eyes, not even a faint circuit eye beside the text. No flames, no fire beams, no red bezels.
 
-Body: a cyber raglan T-shirt, steel-gray torso #B8B8D0, sleeves and trim in glowing dragon-accent red and blue so Steel+Dragon is obvious. Gray shorts, steel-gray or blue-tinted sneakers. Name tag: D 次世代設計, unified position and size. Pose: arms at the sides, standing straight. Same overall scale as the other nine. No neon clash patterns on D; the glow is clean metal light, not loud neon.
+Body: a cyber raglan T-shirt, steel-gray torso #B8B8D0, sleeves and trim in glowing dragon-accent red and blue so Steel+Dragon is obvious. Gray shorts, steel-gray or blue-tinted sneakers. Name tag: 最適, unified position and size. Pose: arms at the sides, standing straight. Same overall scale as the other nine. No neon clash patterns on D; the glow is clean metal light, not loud neon.
 ```
 
 **00 並び絵**（出力：`00_lineup.png`、2745×1950。参考：`current/00_lineup.png`）
 
 ```
-A lineup of all ten characters in two rows of five, same head-to-body proportion and same scale, cream background. Title: 人生攻略バグ図鑑 9システム＋設計. Top row, left to right: ハンムラビ法典, 近代刑法, 仏教, 神道, キリスト教. Bottom row, left to right: イスラム教, ヒンドゥー教, 儒教, 現代リベラル, D 次世代設計. Category labels above each: 規律, 規律, 祈り, 祈り, 祈り / 結束, 結束, 結束, 理想, 設計. Use the revised designs from the individual prompts above (visible scales, hexagonal 結束 heads, Shinto shorts plus upper robe, clear stained glass, no eyes on D, fluorescent cyber D that looks stronger than neon, unified name-tag positions). The 祈り trio have individual poses. The 結束 trio share one synchronized pose.
+A lineup of all ten characters in two rows of five, same head-to-body proportion and same scale, cream background. Title: 人生攻略バグ図鑑 9システム＋最適. Top row, left to right: ハンムラビ法典, 近代刑法, 仏教, 神道, キリスト教. Bottom row, left to right: イスラム教, ヒンドゥー教, 儒教, 現代リベラル, 最適. Category labels above each: 規律, 規律, 祈り, 祈り, 祈り / 結束, 結束, 結束, 理想, 設計. Use the revised designs from the individual prompts above (visible scales, hexagonal 結束 heads, Shinto shorts plus upper robe, clear stained glass, no eyes on D, fluorescent cyber D that looks stronger than neon, unified name-tag positions). The 祈り trio have individual poses. The 結束 trio share one synchronized pose.
 ```
 
 **11 理想の表情サンプル**（出力：`11_理想_表情サンプル.png`。参考：`current/11_理想_表情サンプル.png`）
