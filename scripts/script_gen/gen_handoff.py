@@ -57,7 +57,7 @@ T = """# 引き継ぎ（HANDOFF）：Gemini・次のエージェント向け
 | :--- | :-: | :--- | :-: | :--- |
 %s
 
-- 尺は、各台本の🎙️と🗨️の「」の中だけを数え、6字/秒で割った値。基準は1本3〜5分。第1部の章の総集編は2〜3分、第2部の総集編は3〜4分。最長は第1回（約5:02）。
+- 尺は、各台本の🎙️と🗨️の「」の中だけを数え、6字/秒で割った値。基準は1本3〜5分。第1部の章の総集編は2〜3分、第2部の総集編は3〜4分。どの回も約5:00以内（最長は第001回と第109回）。
 - 設計の正本：`design/master_blueprint.md`（9システム、タイプ相性、採点、拡張構造、歴史派生）。第2部の仕組み：同書 3-6 と `design/history_part2_d_journey.md`。
 - 台本の記法・色・画像プロンプトの共通ブロック：`design/script_common.md`。キャラの見た目：`design/characters.md`、`design/gemini_character_brief.md`、`assets/characters/`。
 - 進捗と履歴：`board/20261204-カヌレ-台本進捗.md`。全体の入口：`README.md`。
@@ -82,13 +82,13 @@ python3 scripts/script_gen/run_history.py        # H01〜H10、HR01〜HR10
 python3 scripts/script_gen/gen_handoff.py        # このファイル
 ```
 - 点数や文章を直すときは、生成された `.md` ではなく、データ（`scripts/script_gen/data*/`、`scripts/data/*.psv`）を直して再実行する。`.md` を直接直すと、次の再生成で消える。
-- `scripts/` だけのまっさらな場所で上の順に実行すると、`episodes/` と、生成される設計書・付録が、いまのリポジトリと同じになる（確認済み）。手で書いた文書（`design/characters.md`、`script_common.md`、`type_chart.md`、`gemini_character_brief.md`、`history_part2_d_journey.md`、`assets/`、`board/`、`README.md`、`HANDOFF.md`、`episodes/history/_template_revision.md`）は、`scripts/` からは作られない。
+- `scripts/` だけのまっさらな場所で上の順に実行すると、`episodes/` と、生成される設計書・付録が、いまのリポジトリと同じになる（確認済み）。手で書いた文書（`design/characters.md`、`script_common.md`、`type_chart.md`、`gemini_character_brief.md`、`history_part2_d_journey.md`、`episodes/history/_template_revision.md`、`assets/`、`board/`、`README.md`、`HANDOFF.md`、`episodes/history/_template_revision.md`）は、`scripts/` からは作られない。
 - `generate.sh` は既存ファイルを上書きしない。ひな形から作り直すときは `FORCE=1 FORCE_CONFIRM=yes [FORCE_ONLY=正規表現] bash scripts/generate.sh`。上書きされるファイルは `BACKUP_DIR`（既定は `/tmp/jinsei_generate_backup_日時`）に退避される。`FORCE_ONLY` で対象を絞る。
 - 新しい本を足す：拡張は `part2_expansion.psv` に1行＋`data_p2/x_*.py` に `X[n]`。歴史は `history_events.psv` と `history_revisions.psv` に1行ずつ＋`data_hist/h_data.py` と `hr_data.py` に同じ番号の項目。手順は `scripts/script_gen/README.md`。
 - 採点の規則：5軸（①発生 ②回復 ③やり得 ④穴・更新 ⑤再現性）各0〜2、合計10点。タイプ上限は天井で、下駄は履かせない。解答編の改変後の点は、改変前の点から、手が閉じた軸だけを2にして計算する（`hr_data.py` が、手の閉じられる軸を検証する）。拡張の前→後は、デモの数字で示す。
 
-## 4. 歴史シリーズ（出題編と解答編）
-出題編は、出来事を9システムとDの盤面にかけて、穴と被害者を確定する。解答編は、同じ出来事に設計Dが戻り、一手ずつ時間線を書き換え、改変前後を5軸で並べる。史実は、日付・場所・数字・出典のある事実だけ。改変後の時間線は、プロトコルの仕組みから導かれる帰結だけ。
+## 4. 歴史シリーズ（出題編と解答編：内部ラベル）
+「出題編」「解答編」は制作側の呼び名で、動画には出さない（第7節）。出題編は、出来事を9システムとDの盤面にかけて、穴と被害者を確定する。解答編は、同じ出来事に設計Dが戻り、一手ずつ時間線を書き換え、改変前後を5軸で並べる。史実は、日付・場所・数字・出典のある事実だけ。改変後の時間線は、プロトコルの仕組みから導かれる帰結だけ。
 
 | ID | 年代・場所 | 出来事 | 使う手（初期手札＋足した手） | 採点（前 → 後） |
 | :-: | :--- | :--- | :--- | :-: |
@@ -113,8 +113,15 @@ python3 scripts/script_gen/gen_handoff.py        # このファイル
 - 小学生〜中学生が読める言葉。専門用語は「正式名称＝つまり〜」。誇張・造語・煽りは使わない。
 - 免責や逃げの言い回しを書かない。入力の真正性、参加制約、炎の比例性は、設計に組み込まれた条件として書く。
 - 宗教は制度の構造として描く。信徒の人柄は描かない。善・悪・光・闇のラベルを付けない。責任は人物ではなく、制度・手続き・ルールの設計に置く。
-- 第1部の進行は未来の声（声と輪郭のみ）。設計の本体は、第2部（109〜）と解答編で出す。
+- 第1部と歴史H01〜H10の進行は未来の声（声とシルエットのみ）。設計の名前と本体は、第2部（109〜）とHR01〜HR10で出す（第7節）。
 - GitHub への反映は、1コミット4ファイル以内、順番に1つずつ（並列にしない）。反映のたびに `board/20261204-カヌレ-台本進捗.md` を更新する。
+
+## 7. ネタバレ規律・内部ラベル・表示名（必ず読む）
+- **ひぐらしの無印の作り：** 第1部（001〜108、総集編018.5〜108.5）と歴史H01〜H10は、詰みが繰り返される形だけを見せる。動画に見える文章（台本、動画メタ、題字、サムネ案、画面の表）に、設計の名前・点数・行・列、「参考行」、「出題編」「解答編」、「あとで答えが出る」「盤を組み直す」を書かない。種明かしは第109回とHR01〜HR10。HRも、題字・メタに「解答編」と書かず、「H01の改変の旅」のように呼ぶ（シリーズ名は「設計の改変の旅」）。正本は `design/master_blueprint.md` 第0章。
+- **内部ラベルは、動画に出さない：** 「出題編」「解答編」、A/B/C/D/L の記号は、制作側の呼び名と分類記号である。この `HANDOFF.md`、`README.md`、`design/`、`episodes/history/_index.md`、`board/` の中だけで使う。動画に出す文章では、表示名（規律・祈り・結束・理想・設計）で呼ぶ。出力の最後に `scripts/script_gen/letters.py` が記号を表示名に直す。「パターンA／B」はカウンターフレーズの2パターンで、別のもの。
+- **前置き：** 全話の台本の冒頭に、固定の一言（`scripts/script_gen/preface.py`）。第001回と総集編（x.5）は3行の長い版。尺は、前置きを含めて5:00以内。
+- **設計の位置づけ：** 設計は、理想（リベラル）の対義語ともいえる上位互換の存在である（`design/master_blueprint.md` 3-2）。
+- **「設計」は仮の表示名：** 変えるときは `scripts/script_gen/letters.py` の `DNAME` を直し、全ジェネレーターを再実行する。生成物のうち、記号Dを表示名にする部分はこれで変わる。ジェネレーターのデータや手書きの文書に直接書いた「設計」は、検索して直す：`rg -n "設計" scripts design assets README.md HANDOFF.md episodes/history/_*.md`。型の名前としての使い方は、「設計D」「設計係」「面「設計」」「設計（鋼）」「設計の本体」「設計が／を／は＋動詞」。「メカニズム設計」「逆算設計」「設計書」のような普通の言葉は、そのままでよい。主な場所：`design/characters.md`、`design/gemini_character_brief.md`、`design/type_chart.md`、`design/master_blueprint.md`（と `generate.sh` の同名ヒアドキュメント）、`design/script_common.md`、`design/history_part2_d_journey.md`、`scripts/script_gen/data_hist/roles.py`（面の表示名）、`scripts/script_gen/data_hist/*.py`、`scripts/script_gen/data_p2/*.py`、`gen_part2.py`、`gen_part2x.py`、`gen_history.py`、`assets/characters/` の画像（面の文字）。
 """
 out = T % ("\n".join(rows), "\n".join(hist), "\n".join(rl))
 open(os.path.join(REPO, 'HANDOFF.md'), 'w', encoding='utf-8').write(out)

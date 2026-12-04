@@ -6,6 +6,7 @@ scripts/data/part2_expansion.psv から読む（1行＝1本）。psv に無い�
 新しい行を psv に足したら、data_p2/x_*.py に同じ番号の X[n] を足す（無い番号は、生成をスキップして知らせる）。
 """
 import sys, re, glob, os
+import preface
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import gen_part2 as g
 from gen import SYS, NICK, spoken_len, REPO
@@ -132,6 +133,7 @@ def build(n):
         s = NICK[spk]; V("%s %s 🗨️%s「%s」" % (s[5], s[2], emo, q(txt)))
     def narr(t): V("🎙️ 未来の声：「%s」" % q(t))
     S.append("## 7. 動画台本（フル）"); S.append("")
+    preface.add(S, V)
     S.append("### 【第1幕】攻略アイテムの獲得（約30秒）")
     S.append("🎬 暗転から、設計Dが青紫の回路光とともに現れる。背景に題字。")
     narr("先人の失敗データから学ぶ人生攻略。第2部の拡張、第%d回。今日の武器は『%s』。意味は『%s』です。" % (n, r['theory'], trans(n)))
@@ -220,6 +222,7 @@ def build_summary(b=0):
     def q(t): return t.replace("「", "『").replace("」", "』")
     def narr(t): V("🎙️ 未来の声：「%s」" % q(t))
     S.append("## 6. 動画台本（フル）"); S.append("")
+    preface.add(S, V, full=True)
     S.append("### 【第1幕】拡張バッチを振り返る（約30秒）")
     S.append("🎬 設計Dが中央。左に柱P、右に柱Rの12枚ずつのカード。上に基幹12本の札。")
     narr("第%d章、拡張プロトコルの総集編です。基幹12本で、旧世界の欠陥は閉じました。残る個別の穴を、1穴1本で塞いだのが、第%dから第%dの、%d本です。" % (ch8, s0, e0, len(ids)))

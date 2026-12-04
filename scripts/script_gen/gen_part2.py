@@ -10,6 +10,7 @@
   ・残す部品はそのまま使うので、点は下がらない。入力の真正性・参加制約・炎の比例性は、設計に組み込まれた条件として、各回の4.に書く。
 """
 import sys, re, glob, os, copy
+import preface
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import gen
 from gen import SYS, NICK, spoken_len, REPO
@@ -160,6 +161,7 @@ def build(n):
         s = NICK[spk]; V("%s %s 🗨️%s「%s」" % (s[5], s[2], emo, q(txt)))
     def narr(t): V("🎙️ 未来の声：「%s」" % q(t))
     S.append("## 6. 動画台本（フル）"); S.append("")
+    preface.add(S, V)
     S.append("### 【第1幕】攻略アイテムの獲得（約30秒）")
     if n == 109:
         S.append("🎬 暗転。鋼灰のシルエットに、青紫の回路光が走る。輪郭が、人の身体と、鋼の装甲球体の頭、蛍光の回路が走るラグランTの本体に変わる。面には『設計』。")
@@ -297,6 +299,7 @@ def build_summary():
     def q(t): return t.replace("「", "『").replace("」", "』")
     def narr(t): V("🎙️ 未来の声：「%s」" % q(t))
     S.append("## 7. 動画台本（フル）"); S.append("")
+    preface.add(S, V, full=True)
     S.append("### 【第1幕】基幹を振り返る（約30秒）")
     S.append("🎬 設計Dが中央。左に第1部の欠陥12個の札、右に12本のプロトコルの札。線で1対1につながる。")
     narr("第2部、基幹の総集編です。第1部の108回で見つかった欠陥は、12個。それに、12本のプロトコルを、1対1で当てました。")
