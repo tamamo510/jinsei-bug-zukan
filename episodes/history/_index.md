@@ -34,4 +34,4 @@
 | HR09 | H09 | 2008年・アメリカ | リーマン・ショック | 123 112 113 125 | hr09.md |
 | HR10 | H10 | 1637〜1638年・日本 | 島原・天草一揆 | 136 118 114 141 | hr10.md |
 
-`scripts/generate.sh` は、このファイルを `scripts/data/history_events.psv` から出題編の表だけで上書きする。再生成したあとは、本節を設計書第7節に従って戻す。第2部を自動出力に乗せる改修は、`generate.sh` を触れる作業枠で行う。
+この一覧は `scripts/data/history_events.psv`（出題編）と `scripts/data/history_revisions.psv`（解答編）から自動生成する。再実行しても第2部の表は消えない。

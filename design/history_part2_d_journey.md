@@ -162,22 +162,21 @@
 
 ## 10. ファイルと追加の仕方
 
-今回置くもの：
-
 - 本設計：`design/history_part2_d_journey.md`
 - ひな形：`episodes/history/_template_revision.md`
-- 一覧の追記：`episodes/history/_index.md` に第2部の表を足す
+- 一覧：`episodes/history/_index.md`（出題編の表と解答編の表を両方載せる）
+- 出題編データ：`scripts/data/history_events.psv`（1行足して再実行すると `hXX.md` の骨組みと出題編の表が増える）
+- 解答編データ：`scripts/data/history_revisions.psv`（1行足して再実行すると、`_index.md` の解答編の表に1行増える）
 
-今回置かないもの：
+`scripts/generate.sh` は、`episodes/history/_index.md` を毎回、出題編（`history_events.psv`）と解答編（`history_revisions.psv`）の表の両方で書き出す。再実行しても第2部の表は消えない。このファイルだけは一覧として上書きする。出題編の `h01.md`〜や解答編のひな形など、既存の本文・ひな形は上書きしない（`FORCE=1` のときだけ、スクリプトが生成する側のファイルを作り直す）。
 
-- `hr01.md`〜`hr10.md` の本文
-- `scripts/generate.sh` と `scripts/data/` の改修（本作業の範囲外）
+本文 `hr01.md`〜`hr10.md` はまだ置かない。スクリプトも解答編の本文ファイルは作らない。
 
-出題編は `history_events.psv` の1行で骨組みが増える。解答編も同じ型で増やせるが、今はひな形と一覧で足りる。後からデータ駆動にするときの行形式は次でよい。
+解答編のデータ行形式：
 
 ```
 ID|対応する出題編|年代・場所|出来事|改変の核になるプロトコル番号|一句のフレーミング
 01|H01|紀元前18世紀・バビロン|ハンムラビ法典の制定|116 109 133|（改変の一句）
 ```
 
-ファイル名は `hr${ID}.md`。`scripts/generate.sh` は現在、`episodes/history/_index.md` を出題編の表だけで上書きする。第2部の追記を残す改修は、`generate.sh` を触れる作業枠で入れる。それまでの再生成では、本設計の第7節と `_index.md` の第2部表を手で戻す。
+ファイル名は `hr${ID}.md`（IDはゼロ埋め2桁以上。例：01 → `hr01.md`、一覧の ID 列は HR01）。環境変数 `HISTORY_REVISION_FILE=パス` で別のデータファイルを使える。`GEN_HISTORY=0` で歴史派生（出題編・解答編とも）を生成しない。

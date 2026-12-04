@@ -4,13 +4,14 @@
 #
 # 生成物: 設計書1 ＋ 台本生成マスタープロンプト1 ＋ 第1部108本 ＋ 第2部基幹12本 ＋ 総集編.5 7本 ＝ 基本129ファイル
 #         ＋ 第2部拡張プロトコル121〜（上限なし・scripts/data/part2_expansion.psv 駆動）＋ バッチ総集編.5
-#         ＋ 派生：歴史解説シミュレーション（episodes/history/・scripts/data/history_events.psv 駆動）
+#         ＋ 派生：歴史解説シミュレーション（episodes/history/・scripts/data/history_events.psv と history_revisions.psv 駆動）
 # フラグ: GEN_PART2_EXPANSION=0 / GEN_HISTORY=0 で拡張・歴史派生を生成しない
 # 実行方法: リポジトリのルートで  bash scripts/generate.sh
 #   出力: design/（設計書・台本プロンプト・付録）、episodes/part1・part2・summary・history
 #   既存ファイルは上書きしない（執筆済みの本文を守る）。ひな形から作り直すときは FORCE=1 bash scripts/generate.sh
 #   例外として、自動生成の一覧（design/appendix_auto.md、拡張バッチ総集編 144.5〜、歴史の _index.md）は毎回更新する。
-#   データファイル: scripts/data/part2_expansion.psv、scripts/data/history_events.psv（1行足して再実行すると1本増える）
+#   歴史の _index.md は出題編と解答編（第2部「Dの改変の旅」）の表を両方書き出す。再実行しても第2部の表は消えない。
+#   データファイル: scripts/data/part2_expansion.psv、scripts/data/history_events.psv（出題編）、scripts/data/history_revisions.psv（解答編）。1行足して再実行すると一覧が増える。
 # ==============================================================================
 set -eu
 
@@ -805,12 +806,14 @@ EXPANSION_DIR="$PROJECT_DIR/part2_expansion"
 HISTORY_DIR="$PROJECT_DIR/history_series"
 EXPANSION_FILE="${EXPANSION_FILE:-$DATA_DIR/part2_expansion.psv}"
 HISTORY_FILE="${HISTORY_FILE:-$DATA_DIR/history_events.psv}"
+HISTORY_REVISION_FILE="${HISTORY_REVISION_FILE:-$DATA_DIR/history_revisions.psv}"
 EXPANSION_START=121
 EXPANSION_BATCH=24
 EXPANSION_COUNT=0
 EXPANSION_SUMMARY_COUNT=0
 HISTORY_COUNT=0
 HISTORY_META_COUNT=0
+HISTORY_REVISION_COUNT=0
 
 pillar_name() {
   case "$1" in
@@ -945,10 +948,11 @@ fi
 
 # ==============================================================================
 # 6. 派生シリーズ：歴史解説シミュレーション（episodes/history/）の生成【データファイル駆動】
-#    環境変数: GEN_HISTORY=0 で生成しない / HISTORY_FILE=パス で別ファイルを使う
+#    環境変数: GEN_HISTORY=0 で生成しない / HISTORY_FILE=パス で出題編、HISTORY_REVISION_FILE=パス で解答編の別ファイルを使う
+#    _index.md は出題編（history_events.psv）と解答編（history_revisions.psv）の表を両方書き出す。第2部の表は消さない。
 # ==============================================================================
 if [ "$GEN_HISTORY" = "1" ]; then
-  mkdir -p "$HISTORY_DIR" "$(dirname "$HISTORY_FILE")"
+  mkdir -p "$HISTORY_DIR" "$(dirname "$HISTORY_FILE")" "$(dirname "$HISTORY_REVISION_FILE")"
 
   if [ ! -f "$HISTORY_FILE" ]; then
 cat << 'EOF' > "$HISTORY_FILE"
@@ -965,6 +969,24 @@ cat << 'EOF' > "$HISTORY_FILE"
 08|1980年代〜1996年・日本|薬害エイズ事件|A 規律（岩）の事後対応と情報の非対称性|F04 F09|134 123 133|情報を持つ側と被害者の非対称性。被害者が提訴して争う構造で、1996年に和解が成立した。
 09|2008年・アメリカ|リーマン・ショック|情報の非対称性（逆選択）|F04 F05|123 112 113 125|中身を売り手だけが知る商品の取引が連鎖し、損失が世界に広がった。
 10|1637〜1638年・日本|島原・天草一揆|C 結束（虫＋岩）の身分と年貢|F06 F10|136 118 114 141|年貢の取り立てと禁教政策が重なり、領民が蜂起した。身分の結束に、訴える出口がない構造を見る。
+EOF
+  fi
+
+  if [ ! -f "$HISTORY_REVISION_FILE" ]; then
+cat << 'EOF' > "$HISTORY_REVISION_FILE"
+# 歴史シリーズ第2部「Dの改変の旅」（解答編。1行＝1エピソード。行を足して再実行すると _index.md の解答編の表に1行増える）
+# 形式: ID(2桁以上)|対応する出題編|年代・場所|出来事|改変の核になるプロトコル番号|一句のフレーミング
+# 規則: '|' は項目内で使わない。'#' で始まる行と空行は無視される。本文 hrXX.md はこのスクリプトではまだ作らない。
+01|H01|紀元前18世紀・バビロン|ハンムラビ法典の制定|116 109 133|
+02|H02|1721年・江戸|目安箱の設置|136 121 141|
+03|H03|1804年・フランス|ナポレオン法典（民法典）の公布|115 114 124|
+04|H04|1920〜1933年・アメリカ|禁酒法|120 117 124|
+05|H05|1929〜1933年・アメリカ|世界恐慌と銀行の取り付け|133 139 117|
+06|H06|1923年9月・日本|関東大震災後のデマと自警団|112 129 132 121|
+07|H07|15〜18世紀・ヨーロッパ|魔女裁判|134 136 131|
+08|H08|1980年代〜1996年・日本|薬害エイズ事件|134 123 133|
+09|H09|2008年・アメリカ|リーマン・ショック|123 112 113 125|
+10|H10|1637〜1638年・日本|島原・天草一揆|136 118 114 141|
 EOF
   fi
 
@@ -1066,6 +1088,36 @@ EOF
     echo "| ${HID} | ${HWHEN} | ${HEVENT} | ${HROLE} | ${HHOLE} | ${HPROTO} | ${HFRAME} |" >> "$HISTORY_DIR/_index.md"
     HISTORY_COUNT=$((HISTORY_COUNT + 1))
   done < "$HISTORY_FILE"
+
+  {
+    echo ""
+    echo "---"
+    echo ""
+    echo "# 歴史シリーズ 第2部：「Dの改変の旅」（解答編）"
+    echo ""
+    echo "出題編（上表の H01〜H10）と同じ出来事を、すべての詰みを見て最適解を知っている「繰り返す者」である設計Dが、裁量ゼロのルールと、誰でも監査できる改ざん不能の記録で書き換える旅である。設計の正本は [\`design/history_part2_d_journey.md\`](../../design/history_part2_d_journey.md)。ひな形は [\`_template_revision.md\`](_template_revision.md)。本文（\`hr01.md\`〜\`hr10.md\`）はまだ置かない。"
+    echo ""
+    echo "ひぐらしのなく頃にでいえば、上表が出題編（無印）、本表が解答編である。Dの位置は梨花・沙都子・うみねこの魔女に近いが、魔女の意志や気まぐれでは動かない。人間が目標を決め、AIが検知・執行・記録し、全員が記録を監査する。"
+    echo ""
+    echo "| ID | 出題編 | 年代・場所 | 出来事 | 初期手札（出題編の再演の核） | ファイル |"
+    echo "| :-: | :-: | :--- | :--- | :--- | :--- |"
+  } >> "$HISTORY_DIR/_index.md"
+
+  while IFS='|' read -r RID RSRC RWHEN REVENT RPROTO RFRAME || [ -n "${RID:-}" ]; do
+    case "${RID:-}" in ''|'#'*) continue ;; esac
+    rid="$RID"
+    rid="${rid#HR}"; rid="${rid#hr}"
+    if [[ "$rid" =~ ^[0-9]+$ ]]; then
+      rid="$(printf '%02d' "$((10#$rid))")"
+    fi
+    echo "| HR${rid} | ${RSRC} | ${RWHEN} | ${REVENT} | ${RPROTO} | hr${rid}.md |" >> "$HISTORY_DIR/_index.md"
+    HISTORY_REVISION_COUNT=$((HISTORY_REVISION_COUNT + 1))
+  done < "$HISTORY_REVISION_FILE"
+
+  {
+    echo ""
+    echo "この一覧は \`scripts/data/history_events.psv\`（出題編）と \`scripts/data/history_revisions.psv\`（解答編）から自動生成する。再実行しても第2部の表は消えない。"
+  } >> "$HISTORY_DIR/_index.md"
 fi
 
 # 設計書の付録（データファイルから自動生成。毎回作り直す）
@@ -1133,6 +1185,6 @@ BASE_COUNT=129
 cnt() { find "$1" -type f 2>/dev/null | wc -l | tr -d ' '; }
 echo "完了: '$ROOT' に生成しました。"
 echo "  基本構成（設計書1＋プロンプト1＋第1部108＋第2部基幹12＋総集編.5 7）＝ ${BASE_COUNT}ファイル"
-echo "  拡張プロトコル：${EXPANSION_COUNT}本（バッチ総集編 ${EXPANSION_SUMMARY_COUNT}本）／歴史解説：${HISTORY_COUNT}本（ひな形・プロンプト・一覧 ${HISTORY_META_COUNT}）"
+echo "  拡張プロトコル：${EXPANSION_COUNT}本（バッチ総集編 ${EXPANSION_SUMMARY_COUNT}本）／歴史解説：${HISTORY_COUNT}本（ひな形・プロンプト・一覧 ${HISTORY_META_COUNT}）／改変の旅：${HISTORY_REVISION_COUNT}本"
 echo "  今回の同期：書き込み ${SYNC_WRITTEN} ／ 既存のため保持 ${SYNC_KEPT}"
 echo "  リポジトリ内：episodes/part1=$(cnt "$ROOT/episodes/part1") part2=$(cnt "$ROOT/episodes/part2") summary=$(cnt "$ROOT/episodes/summary") history=$(cnt "$ROOT/episodes/history") design=$(cnt "$ROOT/design")"
